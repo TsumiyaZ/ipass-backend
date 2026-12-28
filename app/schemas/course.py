@@ -24,6 +24,7 @@ class CourseJoinRequest(BaseModel):
 class CourseJoinResponse(BaseModel):
     course_id: int
     already_enrolled: bool
+    message: str | None = None
 
 class CourseMemberAddRequest(BaseModel):
     email: str = Field(min_length=3, max_length=100)
