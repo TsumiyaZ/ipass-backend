@@ -1,0 +1,53 @@
+filters:
+  and:
+    - file.inFolder("modules")
+    - file.ext == "md"
+formulas:
+  status_badge: if(status == "done", "✅ เสร็จแล้ว", if(status == "next", "🔜 ถัดไป", "⬜ รอทำ"))
+  api_ratio: if(endpoints_total > 0, endpoints_done.toString() + " / " + endpoints_total.toString(), "-")
+properties:
+  file.name:
+    displayName: โมดูล
+  formula.status_badge:
+    displayName: สถานะ
+  formula.api_ratio:
+    displayName: API
+  note.summary:
+    displayName: สรุปสั้น ๆ
+  note.commit:
+    displayName: Commit
+views:
+  - type: table
+    name: ภาพรวมทุกโมดูล
+    order:
+      - file.name
+      - formula.status_badge
+      - formula.api_ratio
+      - summary
+      - commit
+    sort:
+      - property: order
+        direction: ASC
+  - type: cards
+    name: มุมมองการ์ด
+    order:
+      - file.name
+      - formula.status_badge
+      - formula.api_ratio
+      - summary
+    sort:
+      - property: order
+        direction: ASC
+  - type: table
+    name: ที่ทำเสร็จแล้ว
+    filters:
+      and:
+        - status == "done"
+    order:
+      - file.name
+      - formula.api_ratio
+      - summary
+      - commit
+    sort:
+      - property: order
+        direction: ASC

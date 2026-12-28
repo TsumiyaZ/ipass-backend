@@ -1,3 +1,14 @@
+---
+title: IPASS Backend — Handoff Guide
+tags:
+  - ipass
+  - reference
+  - handoff
+updated: 2026-12-28
+---
+
+🏠 [[00-Home|หน้าหลัก]] · 📈 [[PROGRESS_LOG|ความคืบหน้า]] · 🗺️ [[IPASS-Roadmap.canvas|แผนผัง]]
+
 # IPASS Backend — เอกสารสรุปโครงการและบริบทสำหรับพัฒนาต่อ (Handoff Guide)
 
 > **อัปเดตล่าสุด:** 28 ธันวาคม 2569  
@@ -20,6 +31,7 @@
    - ใช้ **ชื่อฟังก์ชันเหมือนกันทั้ง 3 ชั้น (`router` → `service` → `repo`)** เพื่อให้ไล่ flow ง่าย เช่น `get_languages`, `get_courses`, `create_course`, `join_course`
    - ชื่อไฟล์: `schemas/<name>.py`, `repositories/<name>_repo.py`, `services/<name>_service.py`, `routers/<name>_route.py`
 4. **ลำดับการทำ Auth/JWT:** ตอนนี้ **ยังไม่ต้องทำ JWT / Auth Middleware** ให้รับ `instructor_id` หรือ `student_id` ผ่าน query/body ไปก่อนเพื่อให้โฟกัสการเขียน API + SQLAlchemy ให้คล่อง แล้วค่อยเสียบ JWT/RBAC (`Depends`) ทีหลัง
+5. **อัปเดตเอกสาร Obsidian Vault (`docs/`) ทุกครั้งที่เสร็จงาน:** โฟลเดอร์ `docs/` ใช้เปิดเป็น **Obsidian Vault** ด้วย ทุกครั้งที่ผู้ใช้ทำโมดูลเสร็จหรือ commit งาน ให้ Agent อัปเดต `docs/PROGRESS_LOG.md`, อัปเดตโน้ตสรุปใน `docs/modules/<nn>-<name>.md` (YAML properties เพื่อให้ `docs/Modules.base` อัปเดตอัตโนมัติ), อัปเดต `docs/00-Home.md`, `docs/IPASS-Roadmap.canvas` และเช็กถูกใน `docs/BACKEND_HANDOFF.md` ให้ทันที เพื่อให้ผู้ใช้กลับมาอ่านทบทวนได้ง่ายตลอดเวลา
 
 ---
 
@@ -105,9 +117,14 @@ ipass-backend/
 ├── .env.example                # ตัวอย่างตัวแปร .env (ไม่มี secret)
 ├── .gitignore                  # ignore .venv/, __pycache__/, .env*
 ├── requirements.txt            # แพ็กเกจ Python ทั้งหมด (.venv สร้างและลงครบแล้ว)
-├── docs/
+├── docs/                       # เปิดเป็น Obsidian Vault ได้เลย
+│   ├── 00-Home.md              # หน้าหลัก (MOC / Dashboard) ฝังตาราง Modules.base
+│   ├── Modules.base            # Obsidian Base (Table + Cards view ของทุกโมดูล)
+│   ├── IPASS-Roadmap.canvas    # แผนผังภาพรวมสถาปัตยกรรม + โมดูล (Obsidian Canvas)
+│   ├── PROGRESS_LOG.md         # ไทม์ไลน์ความคืบหน้า & ตาราง API ที่พร้อมใช้
+│   ├── BACKEND_HANDOFF.md      # ไฟล์นี้
 │   ├── backend-docs.md         # เอกสารสรุปโครงสร้างเริ่มต้น
-│   └── BACKEND_HANDOFF.md      # ไฟล์นี้
+│   └── modules/                # โน้ตสรุปแยกทีละโมดูล (01-Setup-and-Languages.md .. 07-Extra-and-Admin.md)
 ├── runner/
 │   ├── Dockerfile              # Docker sandbox image (eclipse-temurin:21 + python3 + gcc + g++, user 10001)
 │   └── README.md
@@ -133,10 +150,12 @@ ipass-backend/
     │   └── course_repo.py      # ครบทุก query ของ courses + user_courses (เสร็จแล้ว)
     ├── services/
     │   ├── __init__.py
-    │   └── language_service.py # get_languages() (เสร็จแล้ว)
+    │   ├── language_service.py # get_languages() (เสร็จแล้ว)
+    │   └── course_service.py   # ครบทั้ง 5 ฟังก์ชันของ courses (เสร็จแล้ว)
     └── routers/
         ├── __init__.py
-        └── languages_route.py  # GET /api/v1/languages (เสร็จแล้ว + เทสผ่าน /docs แล้ว)
+        ├── languages_route.py  # GET /api/v1/languages (เสร็จแล้ว + เทสผ่าน /docs แล้ว)
+        └── course_route.py     # ครบทั้ง 5 endpoints ของ courses (เสร็จแล้ว)
 ```
 
 ### จุดเล็ก ๆ ในโค้ดปัจจุบันที่ควรบอกผู้ใช้ให้แก้ตอนใช้งานจริง
@@ -147,21 +166,22 @@ ipass-backend/
 
 ## 6. สรุปจำนวน API ทั้งหมด: ทำแล้วกี่เส้น / เหลือกี่เส้น
 
-- **ทำเสร็จและรันผ่านแล้ว:** **`2` เส้น**
+- **ทำเสร็จและรันผ่านแล้ว:** **`7` เส้น**
   - `GET /health`
   - `GET /api/v1/languages`
-- **เหลือกลุ่มที่ 1 (เส้นหลักเพื่อให้แทนที่ระบบเดิมใน Next.js ได้ครบ 100%):** **`20` เส้น**
+  - Courses ทั้ง 5 เส้น (`GET /api/v1/courses`, `POST /api/v1/courses`, `POST /api/v1/courses/join`, `POST /api/v1/courses/{course_id}/members`, `DELETE /api/v1/courses/{course_id}/members/{email}`)
+- **เหลือกลุ่มที่ 1 (เส้นหลักเพื่อให้แทนที่ระบบเดิมใน Next.js ได้ครบ 100%):** **`15` เส้น**
 - **เหลือกลุ่มที่ 2 (เส้นเสริมให้ครบทุกฟีเจอร์ในเอกสาร `ipass_docs.md`):** **`7` เส้น**
-- **รวมทั้งหมดที่ยังเหลือ:** **`27` เส้น**
+- **รวมทั้งหมดที่ยังเหลือ:** **`22` เส้น**
 
 ### รายละเอียดงานที่เหลือทีละกลุ่ม (เรียงตามลำดับที่ควรทำ)
 
-#### 1. Courses — เหลือ `5` เส้น *(กำลังทำค้างอยู่ — ทำ `schemas/course.py` และ `repositories/course_repo.py` เสร็จแล้ว! เหลือแค่เขียน `services/course_service.py` + `routers/course_route.py` + ลงทะเบียนใน `main.py`)*
-- [ ] `GET /api/v1/courses` — ดึงรายวิชา (กรองตาม `instructor_id` หรือ `student_id`)
-- [ ] `POST /api/v1/courses` — อาจารย์สร้างรายวิชาใหม่ (เช็กซ้ำ `409`)
-- [ ] `POST /api/v1/courses/join` — นิสิตเข้าร่วมรายวิชา (idempotent คืน `already_enrolled`)
-- [ ] `POST /api/v1/courses/{course_id}/members` — อาจารย์เพิ่มนิสิตเข้าวิชาด้วยอีเมล
-- [ ] `DELETE /api/v1/courses/{course_id}/members/{email}` — อาจารย์นำนิสิตออกจากวิชา
+#### 1. Courses — ✅ เสร็จครบทั้ง `5` เส้นแล้ว *(commit `d5bb2d8`)*
+- [x] `GET /api/v1/courses` — ดึงรายวิชา (กรองตาม `instructor_id` หรือ `student_id`)
+- [x] `POST /api/v1/courses` — อาจารย์สร้างรายวิชาใหม่ (เช็กซ้ำ `409`)
+- [x] `POST /api/v1/courses/join` — นิสิตเข้าร่วมรายวิชา (idempotent คืน `already_enrolled`)
+- [x] `POST /api/v1/courses/{course_id}/members` — อาจารย์เพิ่มนิสิตเข้าวิชาด้วยอีเมล
+- [x] `DELETE /api/v1/courses/{course_id}/members/{email}` — อาจารย์นำนิสิตออกจากวิชา
 
 #### 2. Problems — เหลือ `4` เส้น *(ฝึก Multi-Table Transaction: `problems`, `problem_languages`, `problem_libraries`, `test_cases`)*
 - [ ] `GET /api/v1/problems` — ดึงคลังโจทย์ของอาจารย์

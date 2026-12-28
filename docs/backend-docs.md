@@ -1,3 +1,14 @@
+---
+title: IPASS Backend — Architecture Docs
+tags:
+  - ipass
+  - reference
+  - architecture
+updated: 2026-12-23
+---
+
+🏠 [[00-Home|หน้าหลัก]] · 📈 [[PROGRESS_LOG|ความคืบหน้า]] · 📘 [[BACKEND_HANDOFF|Handoff]]
+
 # IPASS Backend Architecture & Tech Stack (`backend/`)
 
 > เอกสารบันทึกการออกแบบโครงสร้าง Backend ฝั่ง **FastAPI (Python)** สำหรับโครงการ **IPASS** เพื่อใช้อ้างอิงระหว่างพัฒนาและเขียนรายงานโครงการ (บทที่ 3 System Design)
