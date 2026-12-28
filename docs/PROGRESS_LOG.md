@@ -4,8 +4,8 @@ tags:
   - ipass
   - progress
   - changelog
-updated: 2026-12-28
-completed_endpoints: 7
+updated: 2026-12-29
+completed_endpoints: 11
 total_endpoints: 29
 ---
 
@@ -13,12 +13,26 @@ total_endpoints: 29
 
 # 📈 บันทึกความคืบหน้า (Progress Log)
 
-> [!info] สรุปตอนนี้: ทำเสร็จแล้ว ==7 / 29 เส้น (~24%)==
-> โมดูลถัดไปคือ **[[modules/03-Problems|03 — Problems (4 เส้น)]]**
+> [!info] สรุปตอนนี้: ทำเสร็จแล้ว ==11 / 29 เส้น (~38%)==
+> โมดูลถัดไปคือ **[[modules/04-Exams-and-Reports|04 — Exams & Reports (5 เส้น)]]**
 
 ---
 
 ## 🕒 ไทม์ไลน์การพัฒนา (ล่าสุดอยู่บน)
+
+### 🟢 29 ธ.ค. 2569 — เสร็จโมดูล Problems (`fcc743c`)
+- ทำครบทั้ง 4 ชั้น (`problem.py` → `problem_repo.py` → `problem_service.py` → `problem_route.py`) และเชื่อม `main.py`
+- ได้ API เพิ่ม `4` เส้น (ดึง/สร้าง/แก้ไข/ลบโจทย์ พร้อมภาษา กฎ Library และ Test Cases)
+- **คีย์เวิร์ดที่ได้ใช้:** `selectinload` (Preload), `db.flush()` Multi-Table Transaction, ORM Model params แทน `dict`, `@dataclass` (`_PreparedProblemParts`), `ON DELETE CASCADE` vs `RESTRICT`, `Literal` + `Decimal(str(...))`
+- 👉 อ่านสรุปแบบละเอียด: [[modules/03-Problems|03 — Problems]]
+
+---
+
+### 📘 28 ธ.ค. 2569 — ตั้งค่า Obsidian Vault ใน `docs/` (`b783c9b`)
+- จัดโครงสร้าง `docs/` เป็น Obsidian Vault พร้อม `00-Home.md`, `Modules.base`, `IPASS-Roadmap.canvas`, และโน้ตแยกตามโมดูล
+- เพิ่ม `docs/.obsidian/` ใน `.gitignore`
+
+---
 
 ### 🟢 28 ธ.ค. 2569 — เสร็จโมดูล Courses (`d5bb2d8`)
 - ทำครบทั้ง 4 ชั้น (`schema` → `repo` → `service` → `route`) และเชื่อม `main.py`
@@ -42,7 +56,7 @@ total_endpoints: 29
 
 ---
 
-## 🔌 รายการ API ที่พร้อมใช้งานแล้ว (`7` เส้น)
+## 🔌 รายการ API ที่พร้อมใช้งานแล้ว (`11` เส้น)
 
 | Method | Endpoint | Status | ทำอะไร | โน้ต |
 | :--- | :--- | :---: | :--- | :--- |
@@ -53,3 +67,7 @@ total_endpoints: 29
 | `POST` | `/api/v1/courses/join` | `200` | นิสิตเข้าร่วมวิชา (Idempotent) | [[modules/02-Courses\|02]] |
 | `POST` | `/api/v1/courses/{id}/members` | `201` | เพิ่มนิสิตเข้าวิชาด้วยอีเมล | [[modules/02-Courses\|02]] |
 | `DELETE` | `/api/v1/courses/{id}/members/{email}` | `204` | นำนิสิตออกจากรายวิชา | [[modules/02-Courses\|02]] |
+| `GET` | `/api/v1/problems` | `200` | ดึงคลังโจทย์พร้อมภาษา/Library/Test Cases | [[modules/03-Problems\|03]] |
+| `POST` | `/api/v1/problems` | `201` | สร้างโจทย์ใหม่แบบ Multi-Table Transaction | [[modules/03-Problems\|03]] |
+| `PUT` | `/api/v1/problems/{problem_id}` | `200` | แก้ไขโจทย์ (ล็อกถ้าสอบเปิด/มีคนส่งแล้ว) | [[modules/03-Problems\|03]] |
+| `DELETE` | `/api/v1/problems/{problem_id}` | `204` | ลบโจทย์ + CASCADE ลูก 3 ตาราง | [[modules/03-Problems\|03]] |

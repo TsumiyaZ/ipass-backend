@@ -2,12 +2,12 @@
 title: 04 — Exams & Reports
 order: 4
 module: exams
-status: todo
+status: next
 endpoints_done: 0
 endpoints_total: 5
 commit: "-"
 summary: "สร้าง/อนุมัติรอบสอบ, ใบข้อสอบ (กรอง Hidden Cases), ดูผลการส่ง"
-updated: 2026-12-28
+updated: 2026-12-29
 tags:
   - ipass
   - module
@@ -16,7 +16,7 @@ tags:
 
 🏠 [[00-Home|หน้าหลัก]] · ← [[modules/03-Problems|03 — Problems]] · ถัดไป: [[modules/05-Grading-Engine|05 — Grading →]]
 
-# ⬜ 04 — โมดูล Exams & Reports
+# 🔜 04 — โมดูล Exams & Reports (งานถัดไป)
 
 > [!warning] จุดเน้นด้านความปลอดภัย
 > ฝั่งนิสิตห้ามส่ง `test_cases` ที่ `is_public = FALSE` และห้ามส่ง `reference_solution` ออกไปเด็ดขาด

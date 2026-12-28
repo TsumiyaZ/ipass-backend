@@ -4,14 +4,14 @@ tags:
   - ipass
   - reference
   - handoff
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 🏠 [[00-Home|หน้าหลัก]] · 📈 [[PROGRESS_LOG|ความคืบหน้า]] · 🗺️ [[IPASS-Roadmap.canvas|แผนผัง]]
 
 # IPASS Backend — เอกสารสรุปโครงการและบริบทสำหรับพัฒนาต่อ (Handoff Guide)
 
-> **อัปเดตล่าสุด:** 28 ธันวาคม 2569  
+> **อัปเดตล่าสุด:** 29 ธันวาคม 2569  
 > **Repository นี้:** `https://github.com/TsumiyaZ/ipass-backend.git` (branch `main`)  
 > **Repository ฝั่ง Frontend (แยก Repo):** `https://github.com/Tafire13/ipass.git` (Next.js 16 + React 19 + TypeScript + Monaco Editor)  
 > **จุดประสงค์ของไฟล์นี้:** สรุปภาพรวมโครงการ IPASS, สถาปัตยกรรม, ไลบรารีที่ใช้, ความคืบหน้าปัจจุบัน, รายการ API ที่เหลือทั้งหมด และแนวทางการทำงานร่วมกับเจ้าของโปรเจกต์ เพื่อให้ **AI Agent ตัวถัดไป** หรือผู้พัฒนาคนใหม่เข้ามาอ่านแล้วช่วยต่อยอดได้ทันที
@@ -143,19 +143,23 @@ ipass-backend/
     ├── schemas/
     │   ├── __init__.py
     │   ├── language.py         # LanguageResponse (เสร็จแล้ว)
-    │   └── course.py           # CourseCreate/Response/Join/Member (เสร็จแล้ว)
+    │   ├── course.py           # CourseCreate/Response/Join/Member (เสร็จแล้ว)
+    │   └── problem.py          # ProblemBase/Create/Update/Response + Nested Schemas (เสร็จแล้ว)
     ├── repositories/
     │   ├── __init__.py
     │   ├── langauge_repo.py    # get_languages() (เสร็จแล้ว)
-    │   └── course_repo.py      # ครบทุก query ของ courses + user_courses (เสร็จแล้ว)
+    │   ├── course_repo.py      # ครบทุก query ของ courses + user_courses (เสร็จแล้ว)
+    │   └── problem_repo.py     # Multi-Table Transaction + selectinload ของ problems (เสร็จแล้ว)
     ├── services/
     │   ├── __init__.py
     │   ├── language_service.py # get_languages() (เสร็จแล้ว)
-    │   └── course_service.py   # ครบทั้ง 5 ฟังก์ชันของ courses (เสร็จแล้ว)
+    │   ├── course_service.py   # ครบทั้ง 5 ฟังก์ชันของ courses (เสร็จแล้ว)
+    │   └── problem_service.py  # ครบทั้ง 4 ฟังก์ชันของ problems + @dataclass helper (เสร็จแล้ว)
     └── routers/
         ├── __init__.py
         ├── languages_route.py  # GET /api/v1/languages (เสร็จแล้ว + เทสผ่าน /docs แล้ว)
-        └── course_route.py     # ครบทั้ง 5 endpoints ของ courses (เสร็จแล้ว)
+        ├── course_route.py     # ครบทั้ง 5 endpoints ของ courses (เสร็จแล้ว)
+        └── problem_route.py    # ครบทั้ง 4 endpoints ของ problems (เสร็จแล้ว)
 ```
 
 ### จุดเล็ก ๆ ในโค้ดปัจจุบันที่ควรบอกผู้ใช้ให้แก้ตอนใช้งานจริง
@@ -166,13 +170,14 @@ ipass-backend/
 
 ## 6. สรุปจำนวน API ทั้งหมด: ทำแล้วกี่เส้น / เหลือกี่เส้น
 
-- **ทำเสร็จและรันผ่านแล้ว:** **`7` เส้น**
+- **ทำเสร็จและรันผ่านแล้ว:** **`11` เส้น**
   - `GET /health`
   - `GET /api/v1/languages`
   - Courses ทั้ง 5 เส้น (`GET /api/v1/courses`, `POST /api/v1/courses`, `POST /api/v1/courses/join`, `POST /api/v1/courses/{course_id}/members`, `DELETE /api/v1/courses/{course_id}/members/{email}`)
-- **เหลือกลุ่มที่ 1 (เส้นหลักเพื่อให้แทนที่ระบบเดิมใน Next.js ได้ครบ 100%):** **`15` เส้น**
+  - Problems ทั้ง 4 เส้น (`GET /api/v1/problems`, `POST /api/v1/problems`, `PUT /api/v1/problems/{problem_id}`, `DELETE /api/v1/problems/{problem_id}`)
+- **เหลือกลุ่มที่ 1 (เส้นหลักเพื่อให้แทนที่ระบบเดิมใน Next.js ได้ครบ 100%):** **`11` เส้น**
 - **เหลือกลุ่มที่ 2 (เส้นเสริมให้ครบทุกฟีเจอร์ในเอกสาร `ipass_docs.md`):** **`7` เส้น**
-- **รวมทั้งหมดที่ยังเหลือ:** **`22` เส้น**
+- **รวมทั้งหมดที่ยังเหลือ:** **`18` เส้น**
 
 ### รายละเอียดงานที่เหลือทีละกลุ่ม (เรียงตามลำดับที่ควรทำ)
 
@@ -183,11 +188,11 @@ ipass-backend/
 - [x] `POST /api/v1/courses/{course_id}/members` — อาจารย์เพิ่มนิสิตเข้าวิชาด้วยอีเมล
 - [x] `DELETE /api/v1/courses/{course_id}/members/{email}` — อาจารย์นำนิสิตออกจากวิชา
 
-#### 2. Problems — เหลือ `4` เส้น *(ฝึก Multi-Table Transaction: `problems`, `problem_languages`, `problem_libraries`, `test_cases`)*
-- [ ] `GET /api/v1/problems` — ดึงคลังโจทย์ของอาจารย์
-- [ ] `POST /api/v1/problems` — สร้างโจทย์ใหม่พร้อมภาษา กฎ Library และ Public/Hidden Test Cases
-- [ ] `PUT /api/v1/problems/{problem_id}` — แก้ไขโจทย์ (ห้ามแก้ถ้าอยู่ในรอบสอบที่เปิดแล้วหรือมีคนส่งแล้ว)
-- [ ] `DELETE /api/v1/problems/{problem_id}` — ลบโจทย์
+#### 2. Problems — ✅ เสร็จครบทั้ง `4` เส้นแล้ว *(commit `fcc743c` — Multi-Table Transaction: `problems`, `problem_languages`, `problem_libraries`, `test_cases`)*
+- [x] `GET /api/v1/problems` — ดึงคลังโจทย์ของอาจารย์
+- [x] `POST /api/v1/problems` — สร้างโจทย์ใหม่พร้อมภาษา กฎ Library และ Public/Hidden Test Cases
+- [x] `PUT /api/v1/problems/{problem_id}` — แก้ไขโจทย์ (ห้ามแก้ถ้าอยู่ในรอบสอบที่เปิดแล้วหรือมีคนส่งแล้ว)
+- [x] `DELETE /api/v1/problems/{problem_id}` — ลบโจทย์
 
 #### 3. Exams & Reports — เหลือ `5` เส้น *(ต้องกรองไม่ส่ง Hidden Test Cases และ `reference_solution` ให้ฝั่งนิสิต)*
 - [ ] `GET /api/v1/exams` — ดึงรายการรอบสอบ (ฝั่งอาจารย์ดูทั้งหมด ฝั่งนิสิตเห็นเฉพาะ `is_approved = TRUE` และ `status = 'OPEN'`)
