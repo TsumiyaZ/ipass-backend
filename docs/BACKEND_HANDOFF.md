@@ -144,12 +144,14 @@ ipass-backend/
     │   ├── __init__.py
     │   ├── language.py         # LanguageResponse (เสร็จแล้ว)
     │   ├── course.py           # CourseCreate/Response/Join/Member (เสร็จแล้ว)
-    │   └── problem.py          # ProblemBase/Create/Update/Response + Nested Schemas (เสร็จแล้ว)
+    │   ├── problem.py          # ProblemBase/Create/Update/Response + Nested Schemas (เสร็จแล้ว)
+    │   └── exam.py             # ExamCreate/Update/Response + ExamPaper + ExamSubmission (เสร็จแล้ว)
     ├── repositories/
     │   ├── __init__.py
     │   ├── langauge_repo.py    # get_languages() (เสร็จแล้ว)
     │   ├── course_repo.py      # ครบทุก query ของ courses + user_courses (เสร็จแล้ว)
-    │   └── problem_repo.py     # Multi-Table Transaction + selectinload ของ problems (เสร็จแล้ว)
+    │   ├── problem_repo.py     # Multi-Table Transaction + selectinload ของ problems (เสร็จแล้ว)
+    │   └── exam_repo.py        # Nested selectinload + EXISTS whitelist + Multi-Table ของ exams (เสร็จแล้ว)
     ├── services/
     │   ├── __init__.py
     │   ├── language_service.py # get_languages() (เสร็จแล้ว)
@@ -194,7 +196,7 @@ ipass-backend/
 - [x] `PUT /api/v1/problems/{problem_id}` — แก้ไขโจทย์ (ห้ามแก้ถ้าอยู่ในรอบสอบที่เปิดแล้วหรือมีคนส่งแล้ว)
 - [x] `DELETE /api/v1/problems/{problem_id}` — ลบโจทย์
 
-#### 3. Exams & Reports — เหลือ `5` เส้น *(ต้องกรองไม่ส่ง Hidden Test Cases และ `reference_solution` ให้ฝั่งนิสิต)*
+#### 3. Exams & Reports — เหลือ `5` เส้น *(กำลังทำค้างอยู่ — ทำ `schemas/exam.py` และ `repositories/exam_repo.py` เสร็จแล้ว commit `f305628` เหลือ `services/exam_service.py` + `routers/exam_route.py` + ลงทะเบียนใน `main.py` — ต้องกรองไม่ส่ง Hidden Test Cases และ `reference_solution` ให้ฝั่งนิสิต)*
 - [ ] `GET /api/v1/exams` — ดึงรายการรอบสอบ (ฝั่งอาจารย์ดูทั้งหมด ฝั่งนิสิตเห็นเฉพาะ `is_approved = TRUE` และ `status = 'OPEN'`)
 - [ ] `POST /api/v1/exams` — สร้างรอบสอบ + จัดชุดโจทย์ (`exam_problems`) + Whitelist (`exam_whitelists`)
 - [ ] `PUT /api/v1/exams/{exam_id}` — แก้ไขรอบสอบ / กดอนุมัติ (`is_approved`) / เปลี่ยนสถานะ `DRAFT`/`OPEN`/`CLOSED`

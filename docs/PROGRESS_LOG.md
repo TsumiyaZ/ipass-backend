@@ -20,6 +20,13 @@ total_endpoints: 29
 
 ## 🕒 ไทม์ไลน์การพัฒนา (ล่าสุดอยู่บน)
 
+### 🟡 29 ธ.ค. 2569 — ปูฐานโมดูล Exams & Reports (`f305628`)
+- สร้าง `app/schemas/exam.py` ครบ 3 กลุ่ม (จัดการรอบสอบ, ใบข้อสอบนิสิตไร้ `reference_solution`, รายงานการส่งอาจารย์)
+- สร้าง `app/repositories/exam_repo.py` พร้อม Nested `selectinload` 3 ชั้น, Subquery `EXISTS` เช็ก Whitelist, และกัน `ON DELETE CASCADE` ล้างคำตอบตอนอัปเดตรอบสอบ
+- **ค้างต่อรอบหน้า:** `app/services/exam_service.py` + `app/routers/exam_route.py` → [[modules/04-Exams-and-Reports|04 — Exams & Reports]]
+
+---
+
 ### 🟢 29 ธ.ค. 2569 — เสร็จโมดูล Problems (`fcc743c`)
 - ทำครบทั้ง 4 ชั้น (`problem.py` → `problem_repo.py` → `problem_service.py` → `problem_route.py`) และเชื่อม `main.py`
 - ได้ API เพิ่ม `4` เส้น (ดึง/สร้าง/แก้ไข/ลบโจทย์ พร้อมภาษา กฎ Library และ Test Cases)

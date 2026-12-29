@@ -1,233 +1,32 @@
 {
-  "nodes": [
-    {
-      "id": "a1b2c3d400000001",
-      "type": "group",
-      "x": -40,
-      "y": -50,
-      "width": 1520,
-      "height": 200,
-      "color": "5",
-      "label": "🏗️ สถาปัตยกรรมภายใน (ไหลทางเดียว ซ้าย → ขวา)"
-    },
-    {
-      "id": "a1b2c3d400000002",
-      "type": "group",
-      "x": -40,
-      "y": 210,
-      "width": 1540,
-      "height": 610,
-      "color": "6",
-      "label": "🗺️ เส้นทางพัฒนาทีละโมดูล (เสร็จแล้ว 11 / 29 เส้น — คลิก [[ลิงก์]] ในการ์ดเพื่อเปิดโน้ตเต็ม)"
-    },
-    {
-      "id": "a1b2c3d400000011",
-      "type": "text",
-      "x": 0,
-      "y": 0,
-      "width": 240,
-      "height": 110,
-      "text": "### 🌐 Client\nSwagger `/docs`\nหรือ Next.js Frontend"
-    },
-    {
-      "id": "a1b2c3d400000012",
-      "type": "text",
-      "x": 300,
-      "y": 0,
-      "width": 240,
-      "height": 110,
-      "color": "5",
-      "text": "### 1. Router\n`app/routers/`\nรับ HTTP + Validate (`schemas/`)"
-    },
-    {
-      "id": "a1b2c3d400000013",
-      "type": "text",
-      "x": 600,
-      "y": 0,
-      "width": 240,
-      "height": 110,
-      "color": "5",
-      "text": "### 2. Service\n`app/services/`\nBusiness Logic + `HTTPException`"
-    },
-    {
-      "id": "a1b2c3d400000014",
-      "type": "text",
-      "x": 900,
-      "y": 0,
-      "width": 240,
-      "height": 110,
-      "color": "5",
-      "text": "### 3. Repository\n`app/repositories/`\nSQLAlchemy 2.0 Queries"
-    },
-    {
-      "id": "a1b2c3d400000015",
-      "type": "text",
-      "x": 1200,
-      "y": 0,
-      "width": 240,
-      "height": 110,
-      "color": "4",
-      "text": "### 🗄️ Supabase DB\nPostgreSQL (15 ตาราง)\n`app/models/tables.py`"
-    },
-    {
-      "id": "a1b2c3d400000021",
-      "type": "text",
-      "x": 0,
-      "y": 260,
-      "width": 320,
-      "height": 220,
-      "color": "4",
-      "text": "### ✅ 01 — Setup & Languages\n**เสร็จแล้ว (`2 / 2` เส้น)** · `76a2d48`\n\n- วางโครงสร้าง + เชื่อม DB (15 ตาราง)\n- `GET /health`\n- `GET /api/v1/languages`\n\n📄 [[modules/01-Setup-and-Languages|เปิดโน้ตสรุป →]]"
-    },
-    {
-      "id": "a1b2c3d400000022",
-      "type": "text",
-      "x": 380,
-      "y": 260,
-      "width": 320,
-      "height": 220,
-      "color": "4",
-      "text": "### ✅ 02 — Courses\n**เสร็จแล้ว (`5 / 5` เส้น)** · `d5bb2d8`\n\n- `GET / POST /courses`\n- `POST /courses/join` (Idempotent)\n- `POST / DELETE /courses/{id}/members`\n\n📄 [[modules/02-Courses|เปิดโน้ตสรุป →]]"
-    },
-    {
-      "id": "a1b2c3d400000023",
-      "type": "text",
-      "x": 760,
-      "y": 260,
-      "width": 320,
-      "height": 220,
-      "color": "4",
-      "text": "### ✅ 03 — Problems\n**เสร็จแล้ว (`4 / 4` เส้น)** · `fcc743c`\n\n- `GET / POST /problems`\n- `PUT / DELETE /problems/{id}`\n- Multi-Table Transaction + `selectinload`\n\n📄 [[modules/03-Problems|เปิดโน้ตสรุป →]]"
-    },
-    {
-      "id": "a1b2c3d400000024",
-      "type": "text",
-      "x": 1140,
-      "y": 260,
-      "width": 320,
-      "height": 220,
-      "color": "5",
-      "text": "### 🔜 04 — Exams & Reports\n**ถัดไป (`0 / 5` เส้น)**\n\n- `GET / POST / PUT /exams`\n- `GET /exams/{id}/paper`\n- `GET /exams/{id}/submissions`\n\n📄 [[modules/04-Exams-and-Reports|เปิดรายละเอียด →]]"
-    },
-    {
-      "id": "a1b2c3d400000025",
-      "type": "text",
-      "x": 1140,
-      "y": 560,
-      "width": 320,
-      "height": 220,
-      "text": "### ⬜ 05 — Grading Engine\n**รอทำ (`0 / 3` เส้น)**\n\n- `POST /exam/dry-run`\n- `POST /exam/submit` (`202`)\n- `GET /exam/status/{id}`\n\n📄 [[modules/05-Grading-Engine|เปิดรายละเอียด →]]"
-    },
-    {
-      "id": "a1b2c3d400000026",
-      "type": "text",
-      "x": 760,
-      "y": 560,
-      "width": 320,
-      "height": 220,
-      "text": "### ⬜ 06 — Auth\n**รอทำ (`0 / 3` เส้น)**\n\n- `POST /auth/register` (`@msu.ac.th`)\n- `POST /auth/login` (`bcrypt`)\n- `POST /auth/google` (SSO)\n\n📄 [[modules/06-Auth|เปิดรายละเอียด →]]"
-    },
-    {
-      "id": "a1b2c3d400000027",
-      "type": "text",
-      "x": 380,
-      "y": 560,
-      "width": 320,
-      "height": 220,
-      "text": "### ⬜ 07 — Extra & Admin\n**รอทำ (`0 / 7` เส้น)**\n\n- Room Code / Leaderboard / Review\n- Regrade Submission\n- Admin Users & System Health\n\n📄 [[modules/07-Extra-and-Admin|เปิดรายละเอียด →]]"
-    },
-    {
-      "id": "a1b2c3d400000028",
-      "type": "text",
-      "x": 0,
-      "y": 560,
-      "width": 320,
-      "height": 220,
-      "color": "6",
-      "text": "### 🏁 08 — Endgame\n**ปิดท้ายก่อนใช้งานจริง**\n\n- เสียบ JWT + RBAC (`security.py`)\n- เขียน `pytest` + Load Test\n- GitHub Actions CI + เชื่อม Next.js\n\n🏠 [[00-Home|กลับหน้าหลัก]]"
-    }
-  ],
-  "edges": [
-    {
-      "id": "e1b2c3d400000001",
-      "fromNode": "a1b2c3d400000011",
-      "fromSide": "right",
-      "toNode": "a1b2c3d400000012",
-      "toSide": "left"
-    },
-    {
-      "id": "e1b2c3d400000002",
-      "fromNode": "a1b2c3d400000012",
-      "fromSide": "right",
-      "toNode": "a1b2c3d400000013",
-      "toSide": "left"
-    },
-    {
-      "id": "e1b2c3d400000003",
-      "fromNode": "a1b2c3d400000013",
-      "fromSide": "right",
-      "toNode": "a1b2c3d400000014",
-      "toSide": "left"
-    },
-    {
-      "id": "e1b2c3d400000004",
-      "fromNode": "a1b2c3d400000014",
-      "fromSide": "right",
-      "toNode": "a1b2c3d400000015",
-      "toSide": "left"
-    },
-    {
-      "id": "e1b2c3d400000011",
-      "fromNode": "a1b2c3d400000021",
-      "fromSide": "right",
-      "toNode": "a1b2c3d400000022",
-      "toSide": "left",
-      "color": "4"
-    },
-    {
-      "id": "e1b2c3d400000012",
-      "fromNode": "a1b2c3d400000022",
-      "fromSide": "right",
-      "toNode": "a1b2c3d400000023",
-      "toSide": "left",
-      "color": "4"
-    },
-    {
-      "id": "e1b2c3d400000013",
-      "fromNode": "a1b2c3d400000023",
-      "fromSide": "right",
-      "toNode": "a1b2c3d400000024",
-      "toSide": "left",
-      "color": "5",
-      "label": "ถัดไป"
-    },
-    {
-      "id": "e1b2c3d400000014",
-      "fromNode": "a1b2c3d400000024",
-      "fromSide": "bottom",
-      "toNode": "a1b2c3d400000025",
-      "toSide": "top"
-    },
-    {
-      "id": "e1b2c3d400000015",
-      "fromNode": "a1b2c3d400000025",
-      "fromSide": "left",
-      "toNode": "a1b2c3d400000026",
-      "toSide": "right"
-    },
-    {
-      "id": "e1b2c3d400000016",
-      "fromNode": "a1b2c3d400000026",
-      "fromSide": "left",
-      "toNode": "a1b2c3d400000027",
-      "toSide": "right"
-    },
-    {
-      "id": "e1b2c3d400000017",
-      "fromNode": "a1b2c3d400000027",
-      "fromSide": "left",
-      "toNode": "a1b2c3d400000028",
-      "toSide": "right"
-    }
-  ]
+	"nodes":[
+		{"id":"a1b2c3d400000001","type":"group","x":-40,"y":-50,"width":1520,"height":200,"color":"5","label":"🏗️ สถาปัตยกรรมภายใน (ไหลทางเดียว ซ้าย → ขวา)"},
+		{"id":"a1b2c3d400000002","type":"group","x":-40,"y":210,"width":1540,"height":610,"color":"6","label":"🗺️ เส้นทางพัฒนาทีละโมดูล (เสร็จแล้ว 11 / 29 เส้น — คลิก [[ลิงก์]] ในการ์ดเพื่อเปิดโน้ตเต็ม)"},
+		{"id":"a1b2c3d400000011","type":"text","x":0,"y":0,"width":240,"height":110,"text":"### 🌐 Client\nSwagger `/docs`\nหรือ Next.js Frontend"},
+		{"id":"a1b2c3d400000012","type":"text","x":300,"y":0,"width":240,"height":110,"color":"5","text":"### 1. Router\n`app/routers/`\nรับ HTTP + Validate (`schemas/`)"},
+		{"id":"a1b2c3d400000013","type":"text","x":600,"y":0,"width":240,"height":110,"color":"5","text":"### 2. Service\n`app/services/`\nBusiness Logic + `HTTPException`"},
+		{"id":"a1b2c3d400000014","type":"text","x":900,"y":0,"width":240,"height":110,"color":"5","text":"### 3. Repository\n`app/repositories/`\nSQLAlchemy 2.0 Queries"},
+		{"id":"a1b2c3d400000015","type":"text","x":1200,"y":0,"width":240,"height":110,"color":"4","text":"### 🗄️ Supabase DB\nPostgreSQL (15 ตาราง)\n`app/models/tables.py`"},
+		{"id":"a1b2c3d400000021","type":"text","x":0,"y":260,"width":320,"height":220,"color":"4","text":"### ✅ 01 — Setup & Languages\n**เสร็จแล้ว (`2 / 2` เส้น)** · `76a2d48`\n\n- วางโครงสร้าง + เชื่อม DB (15 ตาราง)\n- `GET /health`\n- `GET /api/v1/languages`\n\n📄 [[modules/01-Setup-and-Languages|เปิดโน้ตสรุป →]]"},
+		{"id":"a1b2c3d400000022","type":"text","x":380,"y":260,"width":320,"height":220,"color":"4","text":"### ✅ 02 — Courses\n**เสร็จแล้ว (`5 / 5` เส้น)** · `d5bb2d8`\n\n- `GET / POST /courses`\n- `POST /courses/join` (Idempotent)\n- `POST / DELETE /courses/{id}/members`\n\n📄 [[modules/02-Courses|เปิดโน้ตสรุป →]]"},
+		{"id":"a1b2c3d400000023","type":"text","x":760,"y":260,"width":320,"height":220,"color":"4","text":"### ✅ 03 — Problems\n**เสร็จแล้ว (`4 / 4` เส้น)** · `fcc743c`\n\n- `GET / POST /problems`\n- `PUT / DELETE /problems/{id}`\n- Multi-Table Transaction + `selectinload`\n\n📄 [[modules/03-Problems|เปิดโน้ตสรุป →]]"},
+		{"id":"a1b2c3d400000024","type":"text","x":1140,"y":260,"width":320,"height":220,"color":"5","text":"### 🔜 04 — Exams & Reports\n**ถัดไป (`0 / 5` เส้น)**\n\n- `GET / POST / PUT /exams`\n- `GET /exams/{id}/paper`\n- `GET /exams/{id}/submissions`\n\n📄 [[modules/04-Exams-and-Reports|เปิดรายละเอียด →]]"},
+		{"id":"a1b2c3d400000025","type":"text","x":1140,"y":560,"width":320,"height":220,"text":"### ⬜ 05 — Grading Engine\n**รอทำ (`0 / 3` เส้น)**\n\n- `POST /exam/dry-run`\n- `POST /exam/submit` (`202`)\n- `GET /exam/status/{id}`\n\n📄 [[modules/05-Grading-Engine|เปิดรายละเอียด →]]"},
+		{"id":"a1b2c3d400000026","type":"text","x":760,"y":560,"width":320,"height":220,"text":"### ⬜ 06 — Auth\n**รอทำ (`0 / 3` เส้น)**\n\n- `POST /auth/register` (`@msu.ac.th`)\n- `POST /auth/login` (`bcrypt`)\n- `POST /auth/google` (SSO)\n\n📄 [[modules/06-Auth|เปิดรายละเอียด →]]"},
+		{"id":"a1b2c3d400000027","type":"text","x":380,"y":560,"width":320,"height":220,"text":"### ⬜ 07 — Extra & Admin\n**รอทำ (`0 / 7` เส้น)**\n\n- Room Code / Leaderboard / Review\n- Regrade Submission\n- Admin Users & System Health\n\n📄 [[modules/07-Extra-and-Admin|เปิดรายละเอียด →]]"},
+		{"id":"a1b2c3d400000028","type":"text","x":0,"y":560,"width":320,"height":220,"color":"6","text":"### 🏁 08 — Endgame\n**ปิดท้ายก่อนใช้งานจริง**\n\n- เสียบ JWT + RBAC (`security.py`)\n- เขียน `pytest` + Load Test\n- GitHub Actions CI + เชื่อม Next.js\n\n🏠 [[00-Home|กลับหน้าหลัก]]"}
+	],
+	"edges":[
+		{"id":"e1b2c3d400000001","fromNode":"a1b2c3d400000011","fromSide":"right","toNode":"a1b2c3d400000012","toSide":"left"},
+		{"id":"e1b2c3d400000002","fromNode":"a1b2c3d400000012","fromSide":"right","toNode":"a1b2c3d400000013","toSide":"left"},
+		{"id":"e1b2c3d400000003","fromNode":"a1b2c3d400000013","fromSide":"right","toNode":"a1b2c3d400000014","toSide":"left"},
+		{"id":"e1b2c3d400000004","fromNode":"a1b2c3d400000014","fromSide":"right","toNode":"a1b2c3d400000015","toSide":"left"},
+		{"id":"e1b2c3d400000011","fromNode":"a1b2c3d400000021","fromSide":"right","toNode":"a1b2c3d400000022","toSide":"left","color":"4"},
+		{"id":"e1b2c3d400000012","fromNode":"a1b2c3d400000022","fromSide":"right","toNode":"a1b2c3d400000023","toSide":"left","color":"4"},
+		{"id":"e1b2c3d400000013","fromNode":"a1b2c3d400000023","fromSide":"right","toNode":"a1b2c3d400000024","toSide":"left","color":"5","label":"ถัดไป"},
+		{"id":"e1b2c3d400000014","fromNode":"a1b2c3d400000024","fromSide":"bottom","toNode":"a1b2c3d400000025","toSide":"top"},
+		{"id":"e1b2c3d400000015","fromNode":"a1b2c3d400000025","fromSide":"left","toNode":"a1b2c3d400000026","toSide":"right"},
+		{"id":"e1b2c3d400000016","fromNode":"a1b2c3d400000026","fromSide":"left","toNode":"a1b2c3d400000027","toSide":"right"},
+		{"id":"e1b2c3d400000017","fromNode":"a1b2c3d400000027","fromSide":"left","toNode":"a1b2c3d400000028","toSide":"right"}
+	]
 }
