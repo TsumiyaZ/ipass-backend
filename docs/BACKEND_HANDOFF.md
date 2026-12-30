@@ -4,14 +4,14 @@ tags:
   - ipass
   - reference
   - handoff
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 🏠 [[00-Home|หน้าหลัก]] · 📈 [[PROGRESS_LOG|ความคืบหน้า]] · 🗺️ [[IPASS-Roadmap.canvas|แผนผัง]]
 
 # IPASS Backend — เอกสารสรุปโครงการและบริบทสำหรับพัฒนาต่อ (Handoff Guide)
 
-> **อัปเดตล่าสุด:** 29 ธันวาคม 2569  
+> **อัปเดตล่าสุด:** 30 ธันวาคม 2569  
 > **Repository นี้:** `https://github.com/TsumiyaZ/ipass-backend.git` (branch `main`)  
 > **Repository ฝั่ง Frontend (แยก Repo):** `https://github.com/Tafire13/ipass.git` (Next.js 16 + React 19 + TypeScript + Monaco Editor)  
 > **จุดประสงค์ของไฟล์นี้:** สรุปภาพรวมโครงการ IPASS, สถาปัตยกรรม, ไลบรารีที่ใช้, ความคืบหน้าปัจจุบัน, รายการ API ที่เหลือทั้งหมด และแนวทางการทำงานร่วมกับเจ้าของโปรเจกต์ เพื่อให้ **AI Agent ตัวถัดไป** หรือผู้พัฒนาคนใหม่เข้ามาอ่านแล้วช่วยต่อยอดได้ทันที
@@ -156,12 +156,14 @@ ipass-backend/
     │   ├── __init__.py
     │   ├── language_service.py # get_languages() (เสร็จแล้ว)
     │   ├── course_service.py   # ครบทั้ง 5 ฟังก์ชันของ courses (เสร็จแล้ว)
-    │   └── problem_service.py  # ครบทั้ง 4 ฟังก์ชันของ problems + @dataclass helper (เสร็จแล้ว)
+    │   ├── problem_service.py  # ครบทั้ง 4 ฟังก์ชันของ problems + @dataclass helper (เสร็จแล้ว)
+    │   └── exam_service.py     # ครบทั้ง 5 ฟังก์ชันของ exams + กรอง Hidden Cases (เสร็จแล้ว)
     └── routers/
         ├── __init__.py
         ├── languages_route.py  # GET /api/v1/languages (เสร็จแล้ว + เทสผ่าน /docs แล้ว)
         ├── course_route.py     # ครบทั้ง 5 endpoints ของ courses (เสร็จแล้ว)
-        └── problem_route.py    # ครบทั้ง 4 endpoints ของ problems (เสร็จแล้ว)
+        ├── problem_route.py    # ครบทั้ง 4 endpoints ของ problems (เสร็จแล้ว)
+        └── exam_route.py       # ครบทั้ง 5 endpoints ของ exams (เสร็จแล้ว)
 ```
 
 ### จุดเล็ก ๆ ในโค้ดปัจจุบันที่ควรบอกผู้ใช้ให้แก้ตอนใช้งานจริง
@@ -172,14 +174,15 @@ ipass-backend/
 
 ## 6. สรุปจำนวน API ทั้งหมด: ทำแล้วกี่เส้น / เหลือกี่เส้น
 
-- **ทำเสร็จและรันผ่านแล้ว:** **`11` เส้น**
+- **ทำเสร็จและรันผ่านแล้ว:** **`16` เส้น**
   - `GET /health`
   - `GET /api/v1/languages`
   - Courses ทั้ง 5 เส้น (`GET /api/v1/courses`, `POST /api/v1/courses`, `POST /api/v1/courses/join`, `POST /api/v1/courses/{course_id}/members`, `DELETE /api/v1/courses/{course_id}/members/{email}`)
   - Problems ทั้ง 4 เส้น (`GET /api/v1/problems`, `POST /api/v1/problems`, `PUT /api/v1/problems/{problem_id}`, `DELETE /api/v1/problems/{problem_id}`)
-- **เหลือกลุ่มที่ 1 (เส้นหลักเพื่อให้แทนที่ระบบเดิมใน Next.js ได้ครบ 100%):** **`11` เส้น**
+  - Exams & Reports ทั้ง 5 เส้น (`GET /api/v1/exams`, `POST /api/v1/exams`, `PUT /api/v1/exams/{exam_id}`, `GET /api/v1/exams/{exam_id}/paper`, `GET /api/v1/exams/{exam_id}/submissions`)
+- **เหลือกลุ่มที่ 1 (เส้นหลักเพื่อให้แทนที่ระบบเดิมใน Next.js ได้ครบ 100%):** **`6` เส้น**
 - **เหลือกลุ่มที่ 2 (เส้นเสริมให้ครบทุกฟีเจอร์ในเอกสาร `ipass_docs.md`):** **`7` เส้น**
-- **รวมทั้งหมดที่ยังเหลือ:** **`18` เส้น**
+- **รวมทั้งหมดที่ยังเหลือ:** **`13` เส้น**
 
 ### รายละเอียดงานที่เหลือทีละกลุ่ม (เรียงตามลำดับที่ควรทำ)
 
@@ -196,12 +199,12 @@ ipass-backend/
 - [x] `PUT /api/v1/problems/{problem_id}` — แก้ไขโจทย์ (ห้ามแก้ถ้าอยู่ในรอบสอบที่เปิดแล้วหรือมีคนส่งแล้ว)
 - [x] `DELETE /api/v1/problems/{problem_id}` — ลบโจทย์
 
-#### 3. Exams & Reports — เหลือ `5` เส้น *(กำลังทำค้างอยู่ — ทำ `schemas/exam.py` และ `repositories/exam_repo.py` เสร็จแล้ว commit `f305628` เหลือ `services/exam_service.py` + `routers/exam_route.py` + ลงทะเบียนใน `main.py` — ต้องกรองไม่ส่ง Hidden Test Cases และ `reference_solution` ให้ฝั่งนิสิต)*
-- [ ] `GET /api/v1/exams` — ดึงรายการรอบสอบ (ฝั่งอาจารย์ดูทั้งหมด ฝั่งนิสิตเห็นเฉพาะ `is_approved = TRUE` และ `status = 'OPEN'`)
-- [ ] `POST /api/v1/exams` — สร้างรอบสอบ + จัดชุดโจทย์ (`exam_problems`) + Whitelist (`exam_whitelists`)
-- [ ] `PUT /api/v1/exams/{exam_id}` — แก้ไขรอบสอบ / กดอนุมัติ (`is_approved`) / เปลี่ยนสถานะ `DRAFT`/`OPEN`/`CLOSED`
-- [ ] `GET /api/v1/exams/{exam_id}/paper` — นิสิตดึงโจทย์เข้าห้องสอบ (เช็กเวลา `opens_at <= NOW() < closes_at`, ส่งเฉพาะ `is_public = TRUE`)
-- [ ] `GET /api/v1/exams/{exam_id}/submissions` — อาจารย์ดูประวัติการส่ง ผลรายเคส และคะแนนทั้งหมด
+#### 3. Exams & Reports — ✅ เสร็จครบทั้ง `5` เส้นแล้ว *(commits `f305628`, `21424a4` — กรองไม่ส่ง Hidden Test Cases และ `reference_solution` ให้ฝั่งนิสิตเรียบร้อย)*
+- [x] `GET /api/v1/exams` — ดึงรายการรอบสอบ (ฝั่งอาจารย์ดูทั้งหมด ฝั่งนิสิตเห็นเฉพาะ `is_approved = TRUE` และ `status = 'OPEN'`)
+- [x] `POST /api/v1/exams` — สร้างรอบสอบ + จัดชุดโจทย์ (`exam_problems`) + Whitelist (`exam_whitelists`)
+- [x] `PUT /api/v1/exams/{exam_id}` — แก้ไขรอบสอบ / กดอนุมัติ (`is_approved`) / เปลี่ยนสถานะ `DRAFT`/`OPEN`/`CLOSED`
+- [x] `GET /api/v1/exams/{exam_id}/paper` — นิสิตดึงโจทย์เข้าห้องสอบ (เช็กเวลา `opens_at <= NOW() < closes_at`, ส่งเฉพาะ `is_public = TRUE`)
+- [x] `GET /api/v1/exams/{exam_id}/submissions` — อาจารย์ดูประวัติการส่ง ผลรายเคส และคะแนนทั้งหมด
 
 #### 4. Grading Engine (Docker Sandbox + Async Queue + Hybrid AI) — เหลือ `3` เส้น
 - [ ] `POST /api/v1/exam/dry-run` — รันทดสอบโค้ด (Public Example หรือ Custom Input) ใน Docker Sandbox

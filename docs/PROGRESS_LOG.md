@@ -4,8 +4,8 @@ tags:
   - ipass
   - progress
   - changelog
-updated: 2026-12-29
-completed_endpoints: 11
+updated: 2026-12-30
+completed_endpoints: 16
 total_endpoints: 29
 ---
 
@@ -13,17 +13,23 @@ total_endpoints: 29
 
 # 📈 บันทึกความคืบหน้า (Progress Log)
 
-> [!info] สรุปตอนนี้: ทำเสร็จแล้ว ==11 / 29 เส้น (~38%)==
-> โมดูลถัดไปคือ **[[modules/04-Exams-and-Reports|04 — Exams & Reports (5 เส้น)]]**
+> [!info] สรุปตอนนี้: ทำเสร็จแล้ว ==16 / 29 เส้น (~55%)== ทะลุครึ่งทางแล้ว!
+> โมดูลถัดไปคือ **[[modules/05-Grading-Engine|05 — Grading Engine (3 เส้น)]]**
 
 ---
 
 ## 🕒 ไทม์ไลน์การพัฒนา (ล่าสุดอยู่บน)
 
+### 🟢 30 ธ.ค. 2569 — เสร็จโมดูล Exams & Reports (`21424a4`)
+- ทำครบ `exam_service.py` + `exam_route.py` และลงทะเบียนเข้า `app/main.py` (ต่อจาก `f305628`)
+- ได้ API เพิ่ม `5` เส้น (ดู/สร้าง/แก้ไขรอบสอบ, ใบข้อสอบนิสิตไร้ Hidden Cases & เฉลย, รายงานการส่งของอาจารย์)
+- **คีย์เวิร์ดที่ได้ใช้:** Security by Schema (`ExamPaperResponse`), ซ่อนฟิลด์ลับบน Pydantic copy (`model_validate`), Nested `selectinload` 3 ชั้น, `_ensure_utc`, เช็กสิทธิ์ 6 ด่าน, กัน CASCADE ล้างคำตอบตอนอัปเดต
+- 👉 อ่านสรุปแบบละเอียด: [[modules/04-Exams-and-Reports|04 — Exams & Reports]]
+
+---
+
 ### 🟡 29 ธ.ค. 2569 — ปูฐานโมดูล Exams & Reports (`f305628`)
-- สร้าง `app/schemas/exam.py` ครบ 3 กลุ่ม (จัดการรอบสอบ, ใบข้อสอบนิสิตไร้ `reference_solution`, รายงานการส่งอาจารย์)
-- สร้าง `app/repositories/exam_repo.py` พร้อม Nested `selectinload` 3 ชั้น, Subquery `EXISTS` เช็ก Whitelist, และกัน `ON DELETE CASCADE` ล้างคำตอบตอนอัปเดตรอบสอบ
-- **ค้างต่อรอบหน้า:** `app/services/exam_service.py` + `app/routers/exam_route.py` → [[modules/04-Exams-and-Reports|04 — Exams & Reports]]
+- สร้าง `app/schemas/exam.py` ครบ 3 กลุ่ม และ `app/repositories/exam_repo.py`
 
 ---
 
@@ -63,7 +69,7 @@ total_endpoints: 29
 
 ---
 
-## 🔌 รายการ API ที่พร้อมใช้งานแล้ว (`11` เส้น)
+## 🔌 รายการ API ที่พร้อมใช้งานแล้ว (`16` เส้น)
 
 | Method | Endpoint | Status | ทำอะไร | โน้ต |
 | :--- | :--- | :---: | :--- | :--- |
@@ -78,3 +84,8 @@ total_endpoints: 29
 | `POST` | `/api/v1/problems` | `201` | สร้างโจทย์ใหม่แบบ Multi-Table Transaction | [[modules/03-Problems\|03]] |
 | `PUT` | `/api/v1/problems/{problem_id}` | `200` | แก้ไขโจทย์ (ล็อกถ้าสอบเปิด/มีคนส่งแล้ว) | [[modules/03-Problems\|03]] |
 | `DELETE` | `/api/v1/problems/{problem_id}` | `204` | ลบโจทย์ + CASCADE ลูก 3 ตาราง | [[modules/03-Problems\|03]] |
+| `GET` | `/api/v1/exams` | `200` | ดึงรอบสอบ (นิสิตเห็นเฉพาะอนุมัติ+เปิดสอบ, ซ่อน `room_code`) | [[modules/04-Exams-and-Reports\|04]] |
+| `POST` | `/api/v1/exams` | `201` | สร้างรอบสอบ + ชุดโจทย์ + Whitelist | [[modules/04-Exams-and-Reports\|04]] |
+| `PUT` | `/api/v1/exams/{exam_id}` | `200` | แก้ไข/อนุมัติ/เปิด-ปิดรอบสอบ (กัน CASCADE ล้างคำตอบ) | [[modules/04-Exams-and-Reports\|04]] |
+| `GET` | `/api/v1/exams/{exam_id}/paper` | `200` | นิสิตดึงใบข้อสอบ (เช็ก 6 ด่าน, ส่งเฉพาะ Public Cases) | [[modules/04-Exams-and-Reports\|04]] |
+| `GET` | `/api/v1/exams/{exam_id}/submissions` | `200` | อาจารย์ดูประวัติการส่ง ผลรายเคส และคะแนนทั้งหมด | [[modules/04-Exams-and-Reports\|04]] |

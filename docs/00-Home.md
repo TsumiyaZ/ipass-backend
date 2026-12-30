@@ -4,16 +4,16 @@ tags:
   - ipass
   - moc
   - dashboard
-updated: 2026-12-29
-progress: 11/29
+updated: 2026-12-30
+progress: 16/29
 ---
 
 # 🏠 IPASS Backend — หน้าหลัก
 
-> [!abstract] ความคืบหน้าปัจจุบัน — ==11 / 29 Endpoints (38%)==
-> `██████░░░░░░░░░░`
-> - **ล่าสุดที่เสร็จ:** [[modules/03-Problems|03 — Problems]] (`4` เส้น · commit `fcc743c`)
-> - **งานถัดไป:** [[modules/04-Exams-and-Reports|04 — Exams & Reports]] (`5` เส้น · รอบสอบ & กรอง Hidden Cases)
+> [!abstract] ความคืบหน้าปัจจุบัน — ==16 / 29 Endpoints (55%)== 🎉 ทะลุครึ่งทางแล้ว!
+> `█████████░░░░░░░`
+> - **ล่าสุดที่เสร็จ:** [[modules/04-Exams-and-Reports|04 — Exams & Reports]] (`5` เส้น · commit `21424a4`)
+> - **งานถัดไป:** [[modules/05-Grading-Engine|05 — Grading Engine]] (`3` เส้น · Docker Sandbox + Async Queue + LLM)
 
 ---
 
